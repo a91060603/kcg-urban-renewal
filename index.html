@@ -6,13 +6,13 @@
 <title>高雄市都市更新財務試算工具</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;font-size:15px;color:#1a1a1a;background:#edecea;min-height:100vh}
+body{font-family:system-ui,sans-serif;font-size:17px;color:#1a1a1a;background:#edecea;min-height:100vh}
 .app{display:flex;height:100vh;overflow:hidden}
 
 /* 側邊導航 */
 .sidenav{width:180px;flex-shrink:0;background:#2c2c2c;display:flex;flex-direction:column;overflow-y:auto}
 .sidenav-title{padding:14px 14px 10px;font-size:13px;font-weight:500;color:#aaa;letter-spacing:.06em;border-bottom:0.5px solid #3a3a3a}
-.nav-item{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;color:#bbb;font-size:13px;border-left:3px solid transparent;transition:all .15s}
+.nav-item{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;color:#bbb;font-size:14px;border-left:3px solid transparent;transition:all .15s}
 .nav-item:hover{background:#383838;color:#fff}
 .nav-item.active{background:#383838;color:#fff;border-left-color:#5b9cf6}
 .nav-item .nav-dot{width:6px;height:6px;border-radius:50%;background:#555;flex-shrink:0}
@@ -22,38 +22,38 @@ body{font-family:system-ui,sans-serif;font-size:15px;color:#1a1a1a;background:#e
 
 /* 主內容區 */
 .main{flex:1;overflow-y:auto;padding:1.25rem 1.5rem}
-.page-title{font-size:16px;font-weight:500;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.page-title{font-size:18px;font-weight:500;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
 .page-title .badge-page{font-size:11px;padding:2px 8px;border-radius:20px;background:#e6f1fb;color:#0c447c;font-weight:400}
 
 /* 卡片 */
 .card{background:#fff;border-radius:10px;border:0.5px solid #ddd;padding:1.1rem 1.25rem;margin-bottom:1rem}
-.card-title{font-size:12px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:7px;border-bottom:0.5px solid #eee;display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:13px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:7px;border-bottom:0.5px solid #eee;display:flex;align-items:center;justify-content:space-between}
 
 /* 表格 */
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:8px}
 .row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:8px}
 .field{display:flex;flex-direction:column;gap:3px}
-.field label{font-size:12px;color:#666;font-weight:500}
-.hint{font-size:10px;color:#aaa;margin-top:1px}
-input[type=number],select,input[type=text]{font-size:14px;padding:6px 9px;border:0.5px solid #ccc;border-radius:7px;width:100%;background:#fff}
+.field label{font-size:13px;color:#555;font-weight:500}
+.hint{font-size:11px;color:#aaa;margin-top:1px}
+input[type=number],select,input[type=text]{font-size:16px;padding:7px 10px;border:0.5px solid #ccc;border-radius:7px;width:100%;background:#fff}
 input:focus,select:focus{outline:none;border-color:#5b9cf6}
 
 /* 試算表格 - 對齊xlsx格式 */
-.xtbl{width:100%;border-collapse:collapse;font-size:13px}
+.xtbl{width:100%;border-collapse:collapse;font-size:14px}
 .xtbl th{background:#dbd7cc;text-align:center;font-size:11px;font-weight:500;padding:5px 7px;border:0.5px solid #bbb;color:#444;white-space:nowrap}
 .xtbl td{padding:5px 8px;border:0.5px solid #ddd;vertical-align:middle}
-.xtbl .g1{background:#e8e0d0;font-weight:500;font-size:12px}  /* 大類 */
-.xtbl .g2{background:#f2ede4;font-size:13px}                  /* 中類 */
-.xtbl .g3{background:#fafaf7;font-size:12px}                  /* 細項 */
+.xtbl .g1{background:#e8e0d0;font-weight:500;font-size:13px}  /* 大類 */
+.xtbl .g2{background:#f2ede4;font-size:14px}                  /* 中類 */
+.xtbl .g3{background:#fafaf7;font-size:13px}                  /* 細項 */
 .xtbl .total{background:#f5ddb0;font-weight:500}
 .xtbl .grand{background:#e8c878;font-weight:500;font-size:14px}
 .xtbl .num{text-align:right;font-family:monospace;white-space:nowrap}
 .xtbl .pct{text-align:right;font-family:monospace;color:#555;font-size:11px}
-.xtbl .note{font-size:11px;color:#666;line-height:1.5}
+.xtbl .note{font-size:12px;color:#666;line-height:1.5}
 .xtbl .center{text-align:center}
 .xtbl .hi{color:#a32d2d;font-weight:500}
-.xtbl .formula{font-size:10px;color:#999}
+.xtbl .formula{font-size:11px;color:#999}
 .xtbl .warn-cell{background:#fef3cd;color:#856404}
 .xtbl input.inline{border:none;border-bottom:1px solid #ccc;border-radius:0;background:transparent;padding:2px 4px;font-size:13px;width:120px;text-align:right;font-family:monospace}
 .xtbl input.inline:focus{border-bottom-color:#5b9cf6;outline:none}
@@ -62,11 +62,11 @@ input:focus,select:focus{outline:none;border-color:#5b9cf6}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1rem}
 .kpi{background:#fff;border-radius:8px;border:0.5px solid #ddd;padding:9px 12px}
 .kpi-lbl{font-size:11px;color:#888;margin-bottom:2px}
-.kpi-val{font-size:19px;font-weight:500}
+.kpi-val{font-size:21px;font-weight:500}
 .kpi-sub{font-size:10px;color:#aaa;margin-top:1px}
 
 /* 容積獎勵表 */
-.vtbl{width:100%;border-collapse:collapse;font-size:13px}
+.vtbl{width:100%;border-collapse:collapse;font-size:14px}
 .vtbl th{background:#d4e8d4;text-align:center;font-size:11px;font-weight:500;padding:5px 7px;border:0.5px solid #aac;color:#2a5a2a}
 .vtbl td{padding:5px 8px;border:0.5px solid #ddd;vertical-align:middle}
 .vtbl .vg1{background:#e0f0e0;font-weight:500;font-size:12px}
@@ -99,7 +99,7 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
 .case-bar select,.case-bar input[type=text]{font-size:13px;padding:5px 8px;border:0.5px solid #ccc;border-radius:6px;min-width:0}
 .case-bar select{flex:1;max-width:200px}
 .case-bar input[type=text]{flex:1;max-width:180px}
-.btn{padding:5px 12px;font-size:13px;border:0.5px solid #ccc;border-radius:7px;background:#fff;cursor:pointer;color:#333;white-space:nowrap}
+.btn{padding:6px 14px;font-size:14px;border:0.5px solid #ccc;border-radius:7px;background:#fff;cursor:pointer;color:#333;white-space:nowrap}
 .btn:hover{background:#f5f4f0}
 .btn-p{background:#185fa5;color:#fff;border-color:#185fa5}
 .btn-p:hover{background:#0c447c}
@@ -237,15 +237,15 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
     <div class="page-title">容積獎勵評估 <span class="badge-page badge b-v">03更新獎勵評估</span></div>
     <div class="card">
       <div class="card-title">基地容積基本資料</div>
-      <div class="row3">
-        <div class="field"><label>法定容積率（%）</label><input type="number" id="v_far" value="225" step="5" oninput="calcVol()"><div class="hint">基準容積＝基地×容積率</div></div>
-        <div class="field"><label>原建築容積（㎡）</label><input type="number" id="v_origVol" value="0" oninput="calcVol()"><div class="hint">容積管制前合法建物</div></div>
-        <div class="field"><label>更新後平均銷售單價（元/㎡）</label><input type="number" id="v_sellPrice" value="120000" step="1000" oninput="calcVol()"><div class="hint">§8-§10公式分母用</div></div>
-      </div>
       <div class="row2">
-        <div class="field"><label>興建成本（元/㎡）</label><input type="number" id="v_buildCost" value="53000" step="1000" oninput="calcVol()"><div class="hint">對應A2調整後單價</div></div>
-        <div class="field"><label>管銷費用（元/㎡）</label><input type="number" id="v_mgmtCost" value="15000" step="1000" oninput="calcVol()"><div class="hint">銷售+風險費÷GFA估算</div></div>
+        <div class="field"><label>法定容積率（%）</label><input type="number" id="v_far" value="225" step="5" oninput="calcVol()"><div class="hint">基準容積＝基地面積×容積率</div></div>
+        <div class="field"><label>原建築容積（㎡）</label><input type="number" id="v_origVol" value="0" oninput="calcVol()"><div class="hint">容積管制前已興建合法建物樓地板面積</div></div>
       </div>
+      <!-- 隱藏但保留 id 供計算用 -->
+      <input type="hidden" id="v_sellPrice" value="120000">
+      <input type="hidden" id="v_buildCost" value="0">
+      <input type="hidden" id="v_mgmtCost" value="0">
+
     </div>
 
     <div class="card">
@@ -505,100 +505,120 @@ function calcStamp(items){return Math.round(items.filter(v=>v>0).reduce((s,v)=>s
 function calcVol(){
   const siteArea=nv('siteArea'),far=nv('v_far')/100,origVol=nv('v_origVol');
   const legalVol=siteArea*far,baseVol=legalVol;
-  const sellP=nv('v_sellPrice'),buildC=nv('v_buildCost'),mgmtC=nv('v_mgmtCost'),denom=sellP-buildC-mgmtC;
 
-  // 中央辦法項目（對應試算表 #7-#17）
+  // 中央辦法項目
   const centralItems=[
-    {id:'v7',code:'中§7',label:'依主管機關公告提供社會福利設施或公益設施',cap:0.30,type:'pct',maxPct:30},
-    {id:'v8',code:'中§8',label:'協助取得及開闢都更計畫範圍內或周邊公共設施',cap:0.15,type:'cost',formulaLabel:'(費用×1.2)÷分母'},
-    {id:'v9',code:'中§9',label:'協助古蹟歷史建物保存修復再利用及管理維護',cap:0.15,type:'cost',formulaLabel:'建築物實際面積×1.5'},
-    {id:'v10',code:'中§10',label:'綠建築（候選證書+銀級以上）',cap:0.10,type:'pct',maxPct:10,options:['銅級(4%)','銀級(6%)','黃金級(8%)','鑽石級(10%)'],optVals:[4,6,8,10]},
-    {id:'v11',code:'中§11',label:'智慧建築',cap:0.10,type:'pct',maxPct:10,options:['合格級(2%)','銅級(4%)','銀級(6%)','黃金級(8%)','鑽石級(10%)'],optVals:[2,4,6,8,10]},
-    {id:'v12',code:'中§12',label:'無障礙環境設計',cap:0.10,type:'pct',maxPct:10,options:['住宅性能評估二級(3%)','住宅性能評估一級(4%)','無障礙住宅建築標章(5%)'],optVals:[3,4,5]},
-    {id:'v13',code:'中§13',label:'建築耐震設計',cap:0.10,type:'pct',maxPct:10,options:['住宅性能評估三級(2%)','住宅性能評估二級(4%)','住宅性能評估一級(6%)','耐震設計標章(10%)'],optVals:[2,4,6,10]},
-    {id:'v14',code:'中§14',label:'更新時程獎勵（更新地區公告後指定期間內）',cap:0.10,type:'pct',maxPct:10,options:['5年內(10%)','5-10年(5%)'],optVals:[10,5]},
-    {id:'v15',code:'中§15',label:'更新基地規模（完整街廓或≥3,000㎡）',cap:0.15,type:'pct',maxPct:15,options:['不符合(0%)','符合(5%)','3,000-10,000㎡(10%)','10,000㎡以上(15%)'],optVals:[0,5,10,15]},
-    {id:'v17',code:'中§17',label:'處理占有他人土地之舊違章建築戶',cap:0.20,type:'pct',maxPct:20},
+    {id:'v7',code:'中§7',label:'依主管機關公告提供社會福利設施或公益設施',cap:0.30,type:'pct',options:['不符合(0%)','上限30%—審議核定'],optVals:[0,30]},
+    {id:'v8',code:'中§8',label:'協助取得及開闢都更計畫範圍內或周邊公共設施',cap:0.15,type:'pct',options:['不符合(0%)','上限15%—審議核定'],optVals:[0,15],customPct:true},
+    {id:'v9',code:'中§9',label:'協助古蹟歷史建物保存修復再利用及管理維護',cap:0.15,type:'pct',options:['不符合(0%)','建築物實際面積×1.5'],optVals:[0,15],customPct:true},
+    {id:'v10',code:'中§10',label:'綠建築（候選證書+銀級以上）',cap:0.10,type:'sel',options:['不符合(0%)','合格級(2%)','銅級(4%)','銀級(6%)','黃金級(8%)','鑽石級(10%)'],optVals:[0,2,4,6,8,10]},
+    {id:'v11',code:'中§11',label:'智慧建築',cap:0.10,type:'sel',options:['不符合(0%)','合格級(2%)','銅級(4%)','銀級(6%)','黃金級(8%)','鑽石級(10%)'],optVals:[0,2,4,6,8,10]},
+    {id:'v12',code:'中§12',label:'無障礙環境設計',cap:0.10,type:'sel',options:['不符合(0%)','住宅性能評估二級(3%)','住宅性能評估一級(4%)','無障礙住宅建築標章(5%)'],optVals:[0,3,4,5]},
+    {id:'v13',code:'中§13',label:'建築耐震設計',cap:0.10,type:'sel',options:['不符合(0%)','住宅性能評估三級(2%)','住宅性能評估二級(4%)','住宅性能評估一級(6%)','耐震設計標章(10%)'],optVals:[0,2,4,6,10]},
+    {id:'v14',code:'中§14',label:'更新時程獎勵（更新地區公告後指定期間內）',cap:0.10,type:'sel',options:['不符合(0%)','五年內(10%)','五至十年(5%)'],optVals:[0,10,5]},
+    {id:'v15',code:'中§15',label:'更新基地規模（完整街廓或≥3,000㎡）',cap:0.15,type:'sel',options:['不符合(0%)','符合（符合一項5%）','3,000-10,000㎡(10%)','10,000㎡以上(15%)'],optVals:[0,5,10,15]},
+    {id:'v17',code:'中§17',label:'處理占有他人土地之舊違章建築戶',cap:0.20,type:'pct',customPct:true},
   ];
   // 高市辦法
   const kcgItems=[
-    {id:'vk3',code:'高§3',label:'屋齡30年以上無電梯地上4層以上集合住宅整合',cap:0.20,type:'pct',maxPct:20,options:['基準容積未達300%(20%)','基準容積300-420%(15%)'],optVals:[20,15]},
+    {id:'vk3',code:'高§3',label:'屋齡30年以上無電梯地上4層以上集合住宅整合',cap:0.20,type:'sel',options:['不符合(0%)','基準容積未達300%→20%','基準容積300-420%→15%'],optVals:[0,20,15]},
     {id:'vk4',code:'高§4',label:'整修騎樓/無遮簷人行步道（實際整修面積）',cap:0.15,type:'area'},
     {id:'vk5',code:'高§5',label:'捐贈本市都更基金',cap:0.10,type:'donate_kcg'},
     {id:'vk6',code:'高§6',label:'提供社福/公益設施（依容獎辦法第7條）',cap:0.30,type:'coeff'},
   ];
+  const allItems=[...centralItems,...kcgItems];
 
-  // 渲染表格
-  function renderTable(items,tbodyId){
-    const tbody=document.getElementById(tbodyId);tbody.innerHTML='';
-    items.forEach(it=>{
-      const chkId='chk_'+it.id,valId='val_'+it.id,selId='sel_'+it.id;
-      const enabled=document.getElementById(chkId)?.checked||false;
-      let volResult=0,condText='';
+  // 建立或更新表格（只在第一次建立，之後只更新結果欄）
+  function buildOrUpdateTable(items,tbodyId){
+    const tbody=document.getElementById(tbodyId);
+    const isNew=tbody.children.length===0;
 
-      if(it.type==='pct'){
-        const selEl=document.getElementById(selId);
-        const pctVal=selEl?parseFloat(selEl.value)||0:0;
-        volResult=Math.min(baseVol*pctVal/100,baseVol*it.cap);
-        condText=`${pctVal}%`;
-      } else if(it.type==='cost'&&denom>0){
-        const cost=(nv(valId)||0)*1.2;
-        volResult=Math.min(cost/denom,baseVol*it.cap);
-        condText='費用×1.2÷分母';
-      } else if(it.type==='area'){
-        volResult=Math.min(nv(valId)||0,baseVol*it.cap);condText='實際整修面積';
-      } else if(it.type==='donate_kcg'){
-        const landval=nv(it.id+'_landval')||0;
-        volResult=landval>0?Math.min((nv(valId)||0)*baseVol/landval,baseVol*it.cap):0;condText='捐贈金額×基準容積÷現值';
-      } else if(it.type==='coeff'){
-        const selEl=document.getElementById(selId);const coeff=selEl?parseFloat(selEl.value)||1.2:1.2;
-        volResult=Math.min((nv(valId)||0)*coeff,baseVol*it.cap);condText=`設施面積×係數${coeff}`;
+    items.forEach((it,rowIdx)=>{
+      let row = isNew ? null : tbody.children[rowIdx];
+      const chkId='chk_'+it.id, valId='val_'+it.id, selId='sel_'+it.id;
+
+      if(isNew){
+        row=document.createElement('tr');
+
+        // 計算獎勵容積（讀當前值，初始為0）
+        let inputHtml='';
+        if(it.type==='sel'){
+          inputHtml=`<select id="${selId}" style="font-size:13px;padding:4px 7px;border:0.5px solid #ccc;border-radius:5px;margin-top:4px;max-width:100%" onchange="calcVol()">${(it.options||[]).map((o,i)=>`<option value="${it.optVals[i]}">${o}</option>`).join('')}</select>`;
+        } else if(it.type==='pct'&&it.customPct){
+          inputHtml=`<div style="margin-top:4px;display:flex;align-items:center;gap:6px"><input type="number" id="${selId}" value="0" min="0" max="${(it.cap*100).toFixed(0)}" step="1" style="width:60px;font-size:13px;padding:4px 6px;border:0.5px solid #ccc;border-radius:5px" oninput="calcVol()"><span style="font-size:12px;color:#666">% （上限${(it.cap*100).toFixed(0)}%，審議核定）</span></div>`;
+        } else if(it.type==='pct'){
+          inputHtml=`<div style="margin-top:4px;display:flex;align-items:center;gap:6px"><input type="number" id="${selId}" value="0" min="0" max="${(it.cap*100).toFixed(0)}" step="1" style="width:60px;font-size:13px;padding:4px 6px;border:0.5px solid #ccc;border-radius:5px" oninput="calcVol()"><span style="font-size:12px;color:#666">% （上限${(it.cap*100).toFixed(0)}%）</span></div>`;
+        } else if(it.type==='area'){
+          inputHtml=`<div style="margin-top:4px;display:flex;align-items:center;gap:6px"><span style="font-size:12px;color:#666">整修面積（㎡）：</span><input type="number" id="${valId}" value="0" min="0" step="1" style="width:90px;font-size:13px;padding:4px 6px;border:0.5px solid #ccc;border-radius:5px" oninput="calcVol()"></div>`;
+        } else if(it.type==='donate_kcg'){
+          inputHtml=`<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="font-size:12px;color:#666">捐贈（元）：</span><input type="number" id="${valId}" value="0" min="0" step="100000" style="width:120px;font-size:13px;padding:4px 6px;border:0.5px solid #ccc;border-radius:5px" oninput="calcVol()"><span style="font-size:12px;color:#666">公告土地現值總額（元）：</span><input type="number" id="${it.id+'_landval'}" value="0" min="0" step="100000" style="width:130px;font-size:13px;padding:4px 6px;border:0.5px solid #ccc;border-radius:5px" oninput="calcVol()"></div>`;
+        } else if(it.type==='coeff'){
+          inputHtml=`<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><select id="${selId}" style="font-size:13px;padding:4px 7px;border:0.5px solid #ccc;border-radius:5px" onchange="calcVol()"><option value="2.0">社會住宅（係數2.0）</option><option value="1.5">托嬰/幼兒園/長照（係數1.5）</option><option value="1.2" selected>健身中心/其他（係數1.2）</option></select><span style="font-size:12px;color:#666">設施面積（㎡）：</span><input type="number" id="${valId}" value="0" min="0" step="10" style="width:90px;font-size:13px;padding:4px 6px;border:0.5px solid #ccc;border-radius:5px" oninput="calcVol()"></div>`;
+        }
+
+        row.innerHTML=`
+          <td style="text-align:center;font-size:12px;color:#666;white-space:nowrap">${it.code}</td>
+          <td style="vertical-align:top;padding:8px">
+            <div style="font-size:14px;font-weight:500">${it.label}</div>
+            ${inputHtml}
+          </td>
+          <td style="text-align:center;font-size:12px;color:#666">上限${(it.cap*100).toFixed(0)}%</td>
+          <td id="res_${it.id}" style="text-align:right;font-family:monospace;font-size:13px;font-weight:500;color:#185fa5">—</td>
+          <td id="pct_${it.id}" style="text-align:right;font-family:monospace;font-size:11px;color:#666">—</td>
+          <td style="text-align:center;padding:8px"><input type="checkbox" id="${chkId}" style="width:17px;height:17px;accent-color:#2a7a4f;cursor:pointer" onchange="calcVol()"></td>`;
+        tbody.appendChild(row);
       }
-      if(!enabled)volResult=0;
 
-      let inputHtml='';
-      if(it.type==='pct'&&it.options){
-        inputHtml=`<select id="${selId}" style="font-size:11px;padding:2px 5px;width:auto" onchange="calcVol()">${it.options.map((o,i)=>`<option value="${it.optVals[i]}">${o}</option>`).join('')}</select>`;
-      } else if(it.type==='pct'){
-        inputHtml=`<input type="number" id="${selId}" value="0" min="0" max="${it.maxPct}" step="1" style="width:55px;font-size:11px;padding:2px 4px" oninput="calcVol()">%`;
-      } else if(it.type==='cost'){
-        inputHtml=`費用(元)：<input type="number" id="${valId}" value="0" min="0" step="100000" style="width:110px;font-size:11px;padding:2px 4px" oninput="calcVol()">`;
-      } else if(it.type==='area'){
-        inputHtml=`面積(㎡)：<input type="number" id="${valId}" value="0" min="0" step="1" style="width:80px;font-size:11px;padding:2px 4px" oninput="calcVol()">`;
-      } else if(it.type==='donate_kcg'){
-        inputHtml=`捐贈(元)：<input type="number" id="${valId}" value="0" min="0" step="100000" style="width:100px;font-size:11px;padding:2px 4px" oninput="calcVol()"> 公告現值(元)：<input type="number" id="${it.id+'_landval'}" value="0" min="0" step="100000" style="width:110px;font-size:11px;padding:2px 4px" oninput="calcVol()">`;
-      } else if(it.type==='coeff'){
-        inputHtml=`<select id="${selId}" style="font-size:11px;padding:2px 5px;width:auto" onchange="calcVol()"><option value="2.0">社會住宅(2.0)</option><option value="1.5">托嬰/幼兒園/長照(1.5)</option><option value="1.2" selected>健身/其他(1.2)</option></select> 面積(㎡)：<input type="number" id="${valId}" value="0" min="0" step="10" style="width:80px;font-size:11px;padding:2px 4px" oninput="calcVol()">`;
+      // 計算並更新結果欄（無論 isNew 還是更新）
+      const chkEl=document.getElementById(chkId);
+      const enabled=chkEl?.checked||false;
+      let vol=0;
+      if(enabled){
+        if(it.type==='sel'){
+          const pv=parseFloat(document.getElementById(selId)?.value)||0;
+          vol=Math.min(baseVol*pv/100,baseVol*it.cap);
+        } else if((it.type==='pct'&&it.customPct)||it.type==='pct'){
+          const pv=parseFloat(document.getElementById(selId)?.value)||0;
+          vol=Math.min(baseVol*pv/100,baseVol*it.cap);
+        } else if(it.type==='area'){
+          vol=Math.min(nv(valId)||0,baseVol*it.cap);
+        } else if(it.type==='donate_kcg'){
+          const lv=nv(it.id+'_landval')||0;
+          vol=lv>0?Math.min((nv(valId)||0)*baseVol/lv,baseVol*it.cap):0;
+        } else if(it.type==='coeff'){
+          const co=parseFloat(document.getElementById(selId)?.value)||1.2;
+          vol=Math.min((nv(valId)||0)*co,baseVol*it.cap);
+        }
       }
 
-      tbody.innerHTML+=`<tr class="${enabled?'vg2':''}">
-        <td class="center" style="font-size:11px;color:#888">${it.code}</td>
-        <td><div style="font-size:12px;font-weight:${enabled?'500':'400'}">${it.label}</div><div style="font-size:11px;color:#888;margin-top:2px">${inputHtml}</div></td>
-        <td class="center" style="font-size:11px">${condText||`上限${(it.cap*100).toFixed(0)}%`}</td>
-        <td class="num ${enabled&&volResult>0?'hi':''}" style="font-size:12px">${enabled&&volResult>0?fmtF(volResult,2):'—'}</td>
-        <td class="pct">${enabled&&volResult>0?(volResult/baseVol*100).toFixed(2)+'%':'—'}</td>
-        <td class="center"><input type="checkbox" id="${chkId}" ${enabled?'checked':''} onchange="calcVol()" style="width:15px;height:15px;accent-color:#2a7a4f"></td>
-      </tr>`;
+      const resEl=document.getElementById('res_'+it.id);
+      const pctEl=document.getElementById('pct_'+it.id);
+      if(resEl) resEl.textContent=enabled&&vol>0?vol.toFixed(2)+'㎡':'—';
+      if(pctEl) pctEl.textContent=enabled&&vol>0&&baseVol>0?(vol/baseVol*100).toFixed(2)+'%':'—';
+      if(row){
+        row.style.background=enabled?'#f0f9f0':'';
+      }
     });
   }
 
-  renderTable(centralItems,'vtbl_c_body');
-  renderTable(kcgItems,'vtbl_k_body');
+  buildOrUpdateTable(centralItems,'vtbl_c_body');
+  buildOrUpdateTable(kcgItems,'vtbl_k_body');
 
   // 彙總
   let totalC=0,totalK=0;
-  [...centralItems,...kcgItems].forEach(it=>{
+  allItems.forEach(it=>{
     const chkEl=document.getElementById('chk_'+it.id);
-    const selId='sel_'+it.id,valId='val_'+it.id;
     if(!chkEl?.checked)return;
+    const selId='sel_'+it.id,valId='val_'+it.id;
     let vol=0;
-    if(it.type==='pct'){const pv=parseFloat(document.getElementById(selId)?.value)||0;vol=Math.min(baseVol*pv/100,baseVol*it.cap);}
-    else if(it.type==='cost'&&denom>0){vol=Math.min((nv(valId)||0)*1.2/denom,baseVol*it.cap);}
+    if(it.type==='sel'){const pv=parseFloat(document.getElementById(selId)?.value)||0;vol=Math.min(baseVol*pv/100,baseVol*it.cap);}
+    else if(it.type==='pct'||( it.type==='pct'&&it.customPct)){const pv=parseFloat(document.getElementById(selId)?.value)||0;vol=Math.min(baseVol*pv/100,baseVol*it.cap);}
     else if(it.type==='area'){vol=Math.min(nv(valId)||0,baseVol*it.cap);}
     else if(it.type==='donate_kcg'){const lv=nv(it.id+'_landval')||0;vol=lv>0?Math.min((nv(valId)||0)*baseVol/lv,baseVol*it.cap):0;}
     else if(it.type==='coeff'){const co=parseFloat(document.getElementById(selId)?.value)||1.2;vol=Math.min((nv(valId)||0)*co,baseVol*it.cap);}
     if(centralItems.find(c=>c.id===it.id))totalC+=vol;else totalK+=vol;
   });
+
   const totalBonus=totalC+totalK;
   const maxA=legalVol*1.5,maxB=origVol+legalVol*0.3,maxAllowed=Math.max(maxA,maxB);
   const afterBonus=legalVol+totalBonus,finalVol=Math.min(afterBonus,maxAllowed),capped=finalVol<afterBonus;
@@ -607,16 +627,15 @@ function calcVol(){
   <div class="kpi-grid">
     <div class="kpi"><div class="kpi-lbl">基地面積</div><div class="kpi-val">${fmt(siteArea)}</div><div class="kpi-sub">㎡</div></div>
     <div class="kpi"><div class="kpi-lbl">法定/基準容積</div><div class="kpi-val">${fmt(baseVol)}</div><div class="kpi-sub">㎡（FAR ${(far*100).toFixed(0)}%）</div></div>
-    <div class="kpi"><div class="kpi-lbl">中央辦法獎勵</div><div class="kpi-val" style="color:#185fa5">${fmtF(totalC,2)}</div><div class="kpi-sub">㎡（${baseVol>0?(totalC/baseVol*100).toFixed(2):'0'}%）</div></div>
-    <div class="kpi"><div class="kpi-lbl">高市辦法獎勵</div><div class="kpi-val" style="color:#2a7a4f">${fmtF(totalK,2)}</div><div class="kpi-sub">㎡（${baseVol>0?(totalK/baseVol*100).toFixed(2):'0'}%）</div></div>
-    <div class="kpi"><div class="kpi-lbl">合計獎勵容積</div><div class="kpi-val" style="color:#185fa5">${fmtF(totalBonus,2)}</div><div class="kpi-sub">㎡（${baseVol>0?(totalBonus/baseVol*100).toFixed(2):'0'}%）</div></div>
+    <div class="kpi"><div class="kpi-lbl">中央辦法獎勵</div><div class="kpi-val" style="color:#185fa5">${totalC.toFixed(2)}</div><div class="kpi-sub">㎡（${baseVol>0?(totalC/baseVol*100).toFixed(2):'0'}%）</div></div>
+    <div class="kpi"><div class="kpi-lbl">高市辦法獎勵</div><div class="kpi-val" style="color:#2a7a4f">${totalK.toFixed(2)}</div><div class="kpi-sub">㎡（${baseVol>0?(totalK/baseVol*100).toFixed(2):'0'}%）</div></div>
+    <div class="kpi"><div class="kpi-lbl">合計獎勵容積</div><div class="kpi-val" style="color:#185fa5">${totalBonus.toFixed(2)}</div><div class="kpi-sub">㎡（${baseVol>0?(totalBonus/baseVol*100).toFixed(2):'0'}%）</div></div>
     <div class="kpi"><div class="kpi-lbl">上限後實際總容積</div><div class="kpi-val" style="color:${capped?'#a32d2d':'#2a7a4f'}">${fmt(finalVol)}</div><div class="kpi-sub">${capped?'⚠ 已截斷':'未觸上限'}</div></div>
   </div>
-  ${capped?`<div class="warn">⚠ 獎勵後 ${fmtF(afterBonus,0)} ㎡ 超過上限（1.5倍法定 ${fmt(maxA)} vs 原建+0.3倍法定 ${fmt(maxB)}，取大 ${fmt(maxAllowed)}），截斷至 ${fmt(finalVol)} ㎡</div>`:''}
-  <div class="info">上限說明：中央辦法§13第1項，獎勵後不得超過 <strong>1.5倍法定容積（${fmt(maxA)}㎡）</strong>或 <strong>原建築容積+0.3倍法定容積（${fmt(maxB)}㎡）</strong>，取較大值。</div>`;
-
-  document.getElementById('cciInfo').innerHTML=`基準日：111/12（${BASE_C}）→ 評價基準日 <strong>${currentCCI.key}（${currentCCI.v}）</strong>｜指數增減率 ${((currentCCI.v/BASE_C-1)*100).toFixed(4)}%`;
+  ${capped?`<div class="warn">⚠ 獎勵後 ${afterBonus.toFixed(0)} ㎡ 超過上限（1.5倍法定 ${fmt(maxA)} vs 原建+0.3倍法定 ${fmt(maxB)}，取大 ${fmt(maxAllowed)}），截斷至 ${fmt(finalVol)} ㎡</div>`:''}
+  <div class="info">上限：中央辦法§13，獎勵後不得超過 <strong>1.5倍法定容積（${fmt(maxA)}㎡）</strong>或 <strong>原建築容積+0.3倍法定容積（${fmt(maxB)}㎡）</strong>，取較大值。</div>`;
 }
+
 
 // ── 主計算 ──
 function calcAll(){
