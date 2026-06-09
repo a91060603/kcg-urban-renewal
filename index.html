@@ -115,6 +115,7 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
 .hc.sel{background:#e6f1fb;border-color:#5b9cf6;color:#0c447c}
 
 @media(max-width:640px){.app{flex-direction:column}.sidenav{width:100%;flex-direction:row;overflow-x:auto;height:auto}.nav-item{padding:8px 10px;font-size:12px}}
+.page{display:none}.page.active{display:block}
 </style>
 </head>
 <body>
@@ -202,7 +203,6 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
         <div class="field"><label>更新後建號數（棟）</label><input type="number" id="bldgAfter" value="1" oninput="calcAll()"></div>
       </div>
     </div>
-<<<<<<< HEAD
     <div class="card">
       <div class="card-title">物價指數</div>
       <div class="info" id="cciInfo" style="margin-bottom:8px">基準日：111/12（106.73）</div>
@@ -213,52 +213,6 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
         <div class="field"><label>或直接輸入總指數</label>
           <input type="number" id="cciManual" placeholder="例：111.15" step="0.01" oninput="onCCIManual()">
         </div>
-=======
-    <div class="row3">
-      <div class="field"><label>總樓地板面積（㎡）</label><input type="number" id="totalGFA" value="8000" min="100" oninput="calc()"><div class="hint">含地下層、屋突、夾層</div></div>
-      <div class="field"><label>地下層數</label><input type="number" id="basementFloors" value="2" min="0" max="8" oninput="calc()"></div>
-      <div class="field"><label>地下單層面積（㎡）</label><input type="number" id="bsmtFloorArea" value="400" min="1" oninput="calc()"></div>
-    </div>
-    <div class="row3">
-      <div class="field"><label>1F樓高（公尺）</label><input type="number" id="h1f" value="4.2" step="0.1" min="3.0" oninput="calc()"><div class="hint">住宅4.2m，商業4.5m</div></div>
-      <div class="field"><label>標準層高（公尺）</label><input type="number" id="hstd" value="3.2" step="0.1" min="2.0" oninput="calc()"><div class="hint">超過3.6m才加成</div></div>
-      <div class="field"><label>地上單層面積（㎡）</label><input type="number" id="abvFloorArea" value="400" min="1" oninput="calc()"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label>更新後戶數（戶）</label><input type="number" id="unitAfter" value="40" min="1" oninput="calc()"></div>
-      <div class="field"><label>更新後建號數（棟）</label><input type="number" id="bldgAfter" value="1" min="1" oninput="calc()"></div>
-    </div>
-  </div>
-  <div class="sec">
-    <div class="sec-title">財務條件</div>
-    <div class="row2">
-      <div class="field"><label>郵政定存利率（%）</label><input type="number" id="postalRate" value="1.725" step="0.001" oninput="calc()"></div>
-      <div class="field"><label>五大銀行基準利率（%）</label><input type="number" id="bankRate" value="3.264" step="0.001" oninput="calc()"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label>更新後總權利價值（萬元）</label><input type="number" id="totalRightValue" value="50000" step="100" oninput="calc()"></div>
-      <div class="field"><label>土地所有權人分配房屋核定價值（萬元）</label><input type="number" id="ownerBldgValue" value="0" step="100" min="0" oninput="calc()"><div class="hint">用於營業稅：核定價值×5%</div></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label>實施者獲配土地公告現值（萬元）</label><input type="number" id="implLandValue" value="0" step="100" min="0" oninput="calc()"><div class="hint">用於讓售不動產印花稅</div></div>
-      <div class="field"><label>實施者獲配房屋核定現值（萬元）</label><input type="number" id="implBldgValue" value="0" step="100" min="0" oninput="calc()"><div class="hint">讓售不動產印花稅：(土地+房屋)×1‰</div></div>
-    </div>
-  </div>
-  <div class="btn-row"><button onclick="goStep(0)">← 上一步</button><button onclick="goStep(2)">下一步 →</button></div>
-</div>
-
-<!-- STEP 2 -->
-<div class="panel" id="p2">
-  <div class="info-bar">基準日：民國111年12月，高雄市營造工程物價總指數＝<strong>106.73</strong>（基期110年=100）</div>
-  <div class="cci-panel">
-    <div class="cci-title">
-      <span>選取評價基準日指數</span>
-      <a href="https://bas.kcg.gov.tw/News.aspx?n=DFA2E6E21E2F56AC&sms=210F1CD2DBBB0267" target="_blank" style="font-size:12px;color:#185fa5;text-decoration:none;border:0.5px solid #ccc;border-radius:6px;padding:4px 11px">主計處查詢 ↗</a>
-    </div>
-    <div class="row2" style="margin-bottom:8px">
-      <div class="field"><label>從歷史資料選取</label>
-        <select id="cciSel" onchange="onCCISel()"><option value="">— 選取月份 —</option></select>
->>>>>>> 53c59c52026da4d9c4425700440d874899e3daec
       </div>
       <div class="hcells" id="hcells"></div>
     </div>
@@ -278,7 +232,6 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
     <div style="display:flex;gap:8px"><button class="btn btn-g" onclick="goPage(1)">下一頁：容積獎勵 →</button></div>
   </div>
 
-<<<<<<< HEAD
   <!-- P1：容積獎勵評估 -->
   <div class="page" id="p1">
     <div class="page-title">容積獎勵評估 <span class="badge-page badge b-v">03更新獎勵評估</span></div>
@@ -288,49 +241,6 @@ input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-
         <div class="field"><label>法定容積率（%）</label><input type="number" id="v_far" value="225" step="5" oninput="calcVol()"><div class="hint">基準容積＝基地×容積率</div></div>
         <div class="field"><label>原建築容積（㎡）</label><input type="number" id="v_origVol" value="0" oninput="calcVol()"><div class="hint">容積管制前合法建物</div></div>
         <div class="field"><label>更新後平均銷售單價（元/㎡）</label><input type="number" id="v_sellPrice" value="120000" step="1000" oninput="calcVol()"><div class="hint">§8-§10公式分母用</div></div>
-=======
-<!-- STEP 3 -->
-<div class="panel" id="p3">
-  <div class="sec">
-    <div class="sec-title">費用項目啟用</div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A1</span>拆除工程費</div></div><input type="checkbox" id="en_a1" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A2</span>營建費</div><div class="tgl-sub" id="a2hint">—</div></div><input type="checkbox" id="en_a2" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A3</span>規劃設計費</div><div class="tgl-sub">依建築師公會酬金標準累進費率</div></div><input type="checkbox" id="en_a3" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-1</span>鑽探費</div></div><input type="checkbox" id="en_a4_1" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-2</span>土地鑑界費</div></div><input type="checkbox" id="en_a4_2" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-3</span>建築執照規費</div></div><input type="checkbox" id="en_a4_3" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-4</span>公寓大廈管理基金</div></div><input type="checkbox" id="en_a4_4" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-5</span>外接水電瓦斯管線費</div></div><input type="checkbox" id="en_a4_5" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-6</span>鄰房鑑定費</div></div><input type="checkbox" id="en_a4_6" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge ba">A4-7</span>其他（手動）</div><div class="tgl-sub">細項名稱：<input type="text" id="a47name" value="" placeholder="如：結構外審費" style="width:130px;padding:3px 6px;border:0.5px solid #ccc;border-radius:5px;font-size:12px"> 金額（元）：<input type="number" id="a47fee" value="0" min="0" step="10000" style="width:110px" oninput="calc()"></div></div><input type="checkbox" id="en_a47" onchange="calc()"></div>
-    <div style="border-top:0.5px solid #eee;margin:8px 0"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bb">B1-1</span>公設用地土地成本</div><div class="tgl-sub">面積（㎡）：<input type="number" id="pubLandArea" value="0" min="0" step="1" style="width:80px" oninput="calc()"> 單價（元/㎡）：<input type="number" id="pubLandPrice" value="0" min="0" step="1000" style="width:100px" oninput="calc()"></div></div><input type="checkbox" id="en_b1" onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bb">B1-2</span>公設地上物拆遷補償費</div><div class="tgl-sub">手動（元）：<input type="number" id="pubDemoFee" value="0" min="0" step="10000" style="width:120px" oninput="calc()"></div></div><input type="checkbox" id="en_b2" onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bb">B1-3</span>公設工程開闢費</div><div class="tgl-sub">面積（㎡）：<input type="number" id="pubOpenArea" value="0" min="0" step="1" style="width:80px" oninput="calc()"> 單價（元/㎡，≤4,000）：<input type="number" id="pubOpenPrice" value="4000" min="0" max="4000" step="100" style="width:80px" oninput="calc()"></div></div><input type="checkbox" id="en_b3" onchange="calc()"></div>
-    <div style="border-top:0.5px solid #eee;margin:8px 0"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C1</span>不動產估價費</div><div class="tgl-sub">估價家數：<input type="number" id="appraisalFirms" value="3" min="1" max="5" style="width:55px" oninput="calc()"> 家</div></div><input type="checkbox" id="en_c1" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C3-1</span>合法建物拆遷補償費</div><div class="tgl-sub">手動（元）：<input type="number" id="compensationFee" value="0" min="0" step="100000" style="width:120px" oninput="calc()"></div></div><input type="checkbox" id="en_c3" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C3-2</span>拆遷安置費</div><div class="tgl-sub">手動（元）：<input type="number" id="relocationFee" value="0" min="0" step="100000" style="width:120px" oninput="calc()"></div></div><input type="checkbox" id="en_c3r" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C3-3</span>舊違章建築處理費</div><div class="tgl-sub">手動（元）：<input type="number" id="illegalBldgFee" value="0" min="0" step="100000" style="width:120px" oninput="calc()"><span style="color:#a32d2d;font-size:11px">⚠ 現地安置不得提列；代拆費用應於金額內扣回</span></div></div><input type="checkbox" id="en_c3i" onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C4</span>地籍整理費</div></div><input type="checkbox" id="en_c4" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C5</span>都市更新規劃費</div></div><input type="checkbox" id="en_c5" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bc">C6</span>主管機關審查費</div></div><input type="checkbox" id="en_c6" checked onchange="calc()"></div>
-    <div style="border-top:0.5px solid #eee;margin:8px 0"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bd">D</span>貸款利息</div></div><input type="checkbox" id="en_d" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge be">E</span>稅捐（印花稅＋營業稅）</div></div><input type="checkbox" id="en_e" checked onchange="calc()"></div>
-    <div style="border-top:0.5px solid #eee;margin:8px 0"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bf">F1</span>人事行政管理費</div></div><input type="checkbox" id="en_f1" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bf">F2</span>銷售管理費</div></div><input type="checkbox" id="en_f2" checked onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bf">F4</span>風險管理費</div></div><input type="checkbox" id="en_f4" checked onchange="calc()"></div>
-    <div style="border-top:0.5px solid #eee;margin:8px 0"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bg">G</span>都市計畫變更負擔費</div><div class="tgl-sub">手動（元）：<input type="number" id="gFee" value="0" min="0" step="100000" style="width:120px" oninput="calc()"></div></div><input type="checkbox" id="en_g" onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bg">H</span>容積移轉費</div><div class="tgl-sub">手動（元）：<input type="number" id="hFee" value="0" min="0" step="100000" style="width:120px" oninput="calc()"></div></div><input type="checkbox" id="en_h" onchange="calc()"></div>
-    <div class="tgl-row"><div><div class="tgl-lbl"><span class="badge bg">I</span>容積獎勵費</div>
-      <div class="tgl-sub" style="flex-direction:column;align-items:flex-start;gap:4px">
-        <div>綠建築（元）：<input type="number" id="i1Fee" value="0" min="0" step="10000" style="width:110px" oninput="calc()"></div>
-        <div>智慧建築（元）：<input type="number" id="i2Fee" value="0" min="0" step="10000" style="width:110px" oninput="calc()"></div>
-        <div>耐震設計（元）：<input type="number" id="i3Fee" value="0" min="0" step="10000" style="width:110px" oninput="calc()"></div>
->>>>>>> 53c59c52026da4d9c4425700440d874899e3daec
       </div>
       <div class="row2">
         <div class="field"><label>興建成本（元/㎡）</label><input type="number" id="v_buildCost" value="53000" step="1000" oninput="calcVol()"><div class="hint">對應A2調整後單價</div></div>
@@ -544,7 +454,6 @@ function fmtF(x,d=2){return x.toFixed(d);}
 function fmtW(x){return Math.round(x/10000).toLocaleString('zh-TW')+'萬';}
 function pct(v,t){return t>0?((v/t)*100).toFixed(2)+'%':'0.00%';}
 
-<<<<<<< HEAD
 function getBasePrice(){return PTBL[sv('structure')||'rc']?.[sv('floors')||'16_20']||0;}
 function getPriceAdj(bp){
   if(!bp)return 0;const r=(currentCCI.v/BASE_C-1)*100,a=Math.abs(r);if(a<=2.5)return 0;
@@ -617,75 +526,6 @@ function calcVol(){
     {id:'vk4',code:'高§4',label:'整修騎樓/無遮簷人行步道（實際整修面積）',cap:0.15,type:'area'},
     {id:'vk5',code:'高§5',label:'捐贈本市都更基金',cap:0.10,type:'donate_kcg'},
     {id:'vk6',code:'高§6',label:'提供社福/公益設施（依容獎辦法第7條）',cap:0.30,type:'coeff'},
-=======
-function getAll(){
-  const siteArea=nv('siteArea'),lotCount=nv('lotCount'),ownerCount=nv('ownerCount'),unitBefore=nv('unitBefore'),bldgBefore=nv('bldgBefore'),demoArea=nv('demoArea'),demoUnit=nv('demoType'),drillHoles=nv('drillHoles'),neighborUnits=nv('neighborUnits');
-  const totalGFA=nv('totalGFA'),unitAfter=nv('unitAfter'),bldgAfter=nv('bldgAfter'),basementF=nv('basementFloors'),aboveGF=getAboveGFloors();
-  const totalRightValue=nv('totalRightValue')*10000,ownerBldgValue=nv('ownerBldgValue')*10000,implLandValue=nv('implLandValue')*10000,implBldgValue=nv('implBldgValue')*10000,postalRate=nv('postalRate'),bankRate=nv('bankRate'),appraisalFirms=nv('appraisalFirms');
-  const adjPrice=getAdjPrice(),basePrice=getBasePrice(),{cost:bsmtAdd,overbuilt:ov}=calcBasementAddCost(),flrAdd=calcFloorHeightAdd();
-  const A2v=chk('en_a2')?Math.round(adjPrice*totalGFA+bsmtAdd+flrAdd):0;
-  const A1v=chk('en_a1')?Math.round(demoArea*demoUnit):0;
-  const A3v=chk('en_a3')?calcA3(A2v):0;
-  const A41=chk('en_a4_1')?drillHoles*50000:0,A42=chk('en_a4_2')?lotCount*4000:0,A43=chk('en_a4_3')?Math.round(A2v*0.001):0,A44=chk('en_a4_4')?calcMgmtFund(A2v):0,A45=chk('en_a4_5')?unitAfter*50000:0,A46=chk('en_a4_6')?calcNeighbor(neighborUnits):0;
-  const A47=chk('en_a47')?nv('a47fee'):0;
-  const A=A1v+A2v+A3v+A41+A42+A43+A44+A45+A46+A47;
-  const B11=chk('en_b1')?Math.round(nv('pubLandArea')*nv('pubLandPrice')):0;
-  const B12=chk('en_b2')?nv('pubDemoFee'):0;
-  const B13=chk('en_b3')?Math.round(nv('pubOpenArea')*Math.min(nv('pubOpenPrice'),4000)):0;
-  const B=B11+B12+B13;
-  const C1=chk('en_c1')?calcC1(ownerCount,bldgBefore,bldgAfter,appraisalFirms):0,C31=chk('en_c3')?nv('compensationFee'):0,C32=chk('en_c3r')?nv('relocationFee'):0,C33=chk('en_c3i')?nv('illegalBldgFee'):0,C4=chk('en_c4')?unitAfter*20000:0,C5=chk('en_c5')?calcC5(siteArea,ownerCount):0,C6=chk('en_c6')?calcC6(ownerCount):0;
-  const C=C1+C31+C32+C33+C4+C5+C6;
-  const G=chk('en_g')?nv('gFee'):0,H=chk('en_h')?nv('hFee'):0;
-  const I1=chk('en_i')?nv('i1Fee'):0,I2=chk('en_i')?nv('i2Fee'):0,I3=chk('en_i')?nv('i3Fee'):0,I=I1+I2+I3;
-  const loanRate=0.3*postalRate/100+0.7*bankRate/100,loanYr=(6+basementF*2.5+aboveGF*1.2+6)/12;
-  const D=chk('en_d')?Math.round((C31+G+H)*loanRate*loanYr+((A-A44)+B+(C-C31)+I)*loanRate*loanYr*0.5):0;
-  const F1=chk('en_f1')?Math.round((A+B+C)*calcF1Rate(siteArea,ownerCount,unitBefore)):0;
-  const sBase=A+B+C+D+F1+G+H+I;
-  const F2=chk('en_f2')?Math.round(Math.min(sBase,2e8)*0.05+Math.max(0,Math.min(sBase-2e8,2e8))*0.04+Math.max(0,sBase-4e8)*0.03):0;
-  const F4=chk('en_f4')?Math.round((A+B+C+D+F1+G+H+I)*calcF4Rate(siteArea,ownerCount)):0;
-  const F=F1+F2+F4;
-  // 印花稅-承攬契據：各項目扣除5%營業稅後×1‰
-  const stampContract=chk('en_e')?calcStamp([A2v,I,A41,A46,B,A3v,C5,C1,A42,C4].filter(v=>v>0)):0;
-  // 印花稅-讓售不動產契據：(實施者獲配土地公告現值+房屋核定現值)×1‰
-  const stampRealty=chk('en_e')?Math.round((implLandValue+implBldgValue)*0.001):0;
-  const stampTax=stampContract+stampRealty;
-  // 營業稅：土地所有權人分配房屋之權利變換計畫核定價值×5%
-  const vatTax=chk('en_e')?Math.round(ownerBldgValue*0.05):0;
-  const E=stampTax+vatTax;
-  const TOTAL=A+B+C+D+E+F+G+H+I,ratio=totalRightValue>0?TOTAL/totalRightValue*100:0;
-  return{siteArea,lotCount,ownerCount,unitBefore,bldgBefore,demoArea,demoUnit,drillHoles,neighborUnits,totalGFA,unitAfter,bldgAfter,basementF,aboveGF,totalRightValue,ownerBldgValue,implLandValue,implBldgValue,postalRate,bankRate,appraisalFirms,adjPrice,basePrice,bsmtAdd,flrAdd,ov,A2v,A1v,A3v,A41,A42,A43,A44,A45,A46,A47,A,B11,B12,B13,B,C1,C31,C32,C33,C4,C5,C6,C,G,H,I1,I2,I3,I,loanRate,loanYr,D,F1,F2,F4,F,stampContract,stampRealty,stampTax,vatTax,E,TOTAL,ratio};
-}
-
-function updateSidebar(r){
-  const STRUCT={rc:'RC',src:'SRC',s:'S'};
-  const FL={'1_5':'1-5層','6_10':'6-10層','11_15':'11-15層','16_20':'16-20層','21_25':'21-25層','26_30':'26-30層','31_35':'31-35層','36_40':'36-40層'};
-  const rows=[
-    ['案件名稱',sv('caseName')||'（未命名）'],
-    ['評價基準日',currentCCI.key+'（'+currentCCI.v+'）'],
-    {sep:'基地'},
-    ['更新單元面積',nv('siteArea').toLocaleString()+' ㎡'],
-    ['所有權人',nv('ownerCount')+' 人'],
-    ['門牌戶數',nv('unitBefore')+' 戶'],
-    {sep:'建築'},
-    ['構造',( STRUCT[sv('structure')]||'RC')+' '+(FL[sv('floors')]||'11-15層')],
-    ['總樓地板面積',nv('totalGFA').toLocaleString()+' ㎡'],
-    ['地下層數',nv('basementFloors')+' 層'],
-    ['更新後戶數',nv('unitAfter')+' 戶'],
-    ['調整後單價',r.adjPrice.toLocaleString()+' 元/㎡'],
-    {sep:'財務'},
-    ['貸款年利率',(r.loanRate*100).toFixed(3)+'%'],
-    ['貸款期間',r.loanYr.toFixed(2)+' 年'],
-    ['總權利價值',fmtW(r.totalRightValue)],
-    ['業主分配房屋核定價值',r.ownerBldgValue>0?fmtW(r.ownerBldgValue):'（未輸入）'],
-    {sep:'費用'},
-    ['工程費 A',fmtW(r.A)+' ('+pct(r.A,r.TOTAL)+')'],
-    ['公設費 B',r.B?fmtW(r.B)+' ('+pct(r.B,r.TOTAL)+')':'—'],
-    ['權變費 C',fmtW(r.C)+' ('+pct(r.C,r.TOTAL)+')'],
-    ['貸款利息 D',r.D?fmtW(r.D)+' ('+pct(r.D,r.TOTAL)+')':'—'],
-    ['稅捐 E',r.E?fmtW(r.E)+' ('+pct(r.E,r.TOTAL)+')':'—'],
-    ['管理費 F',fmtW(r.F)+' ('+pct(r.F,r.TOTAL)+')'],
-    ['G/H/I',(r.G+r.H+r.I)>0?fmtW(r.G+r.H+r.I)+' ('+pct(r.G+r.H+r.I,r.TOTAL)+')':'—'],
->>>>>>> 53c59c52026da4d9c4425700440d874899e3daec
   ];
 
   // 渲染表格
@@ -919,7 +759,6 @@ function calcAll(){
   <tr class="total"><td colspan="2">貸款利息合計（D）= (1) + (2)</td><td class="num hi">${fmt(D)}</td></tr>
   </tbody></table>`;
 
-<<<<<<< HEAD
   // E 稅捐
   document.getElementById('stamp_contract_detail').innerHTML=`
   <table class="xtbl"><thead><tr><th>項目</th><th style="text-align:right">金額（A）</th><th style="text-align:right">扣5%營業稅（B=A/1.05）</th><th>提列比例</th><th style="text-align:right">稅捐（D=B×C）</th></tr></thead><tbody>
@@ -944,16 +783,6 @@ function calcAll(){
   <tr class="total"><td colspan="2">營業稅</td><td class="num hi">${fmt(vatTax)}</td></tr>
   </tbody></table>
   ${ownerBldgValue===0?'<div class="warn" style="margin-top:8px">⚠ 尚未輸入土地所有權人分配房屋核定價值，營業稅計為0。請於基本資料頁輸入。</div>':''}`;
-=======
-  // E
-  if(r.E){
-    html+=tr(td('肆、稅捐（E）','grp')+td('印花稅','sub')+td('含承攬契據、讓售不動產契據','sub',2)+td('','num sub')+td('','num sub')+td(fmt(r.stampTax),'num')+td(pct(r.stampTax,T),'pct')+td('承攬契據：各項目扣除5%營業稅後×1‰；讓售不動產：（土地公告現值+房屋核定現值）×1‰','note'));
-    if(r.stampContract) html+=tr(td('')+td('　↳ 承攬契據印花稅','sub')+td('','sub',2)+td('','num sub')+td('','num sub')+td(fmt(r.stampContract),'num')+td(pct(r.stampContract,T),'pct')+td('','note'));
-    if(r.stampRealty) html+=tr(td('')+td('　↳ 讓售不動產契據印花稅','sub')+td('','sub',2)+td('','num sub')+td(fmt(r.implLandValue+r.implBldgValue)+' 元','num sub')+td('1‰','')+td(fmt(r.stampRealty),'num')+td(pct(r.stampRealty,T),'pct')+td('（土地公告現值+房屋核定現值）×1‰','note'));
-    if(r.vatTax) html+=tr(td('')+td('營業稅','sub')+td('依土地所有權人分配房屋之權利變換計畫核定價值課徵','sub',2)+td(fmt(r.ownerBldgValue)+' 元','num sub')+td('5%','')+td(fmt(r.vatTax),'num')+td(pct(r.vatTax,T),'pct')+td('土地所有權人分配房屋之權利變換計畫核定價值×5%','note'));
-    html+=tr(td('')+td('稅捐（E）合計：','total-row',3)+td('','total-row')+td('','total-row')+td(fmt(r.E),'num total-row hi')+td(pct(r.E,T),'pct total-row')+td('','total-row'));
-  }
->>>>>>> 53c59c52026da4d9c4425700440d874899e3daec
 
   // F
   document.getElementById('f1_detail').innerHTML=`
@@ -1000,7 +829,6 @@ function calcAll(){
     <div class="kpi"><div class="kpi-lbl">每㎡更新成本</div><div class="kpi-val">${totalGFA>0?fmt(T/totalGFA):'-'}</div><div class="kpi-sub">元/㎡</div></div>
     <div class="kpi"><div class="kpi-lbl">每㎡營建費用</div><div class="kpi-val">${totalGFA>0?fmt(A2/totalGFA):'-'}</div><div class="kpi-sub">元/㎡</div></div>
   </div>
-<<<<<<< HEAD
   <table class="xtbl" style="margin-top:.5rem">
   <colgroup><col style="width:55px"><col style="width:110px"><col style="width:130px"><col style="width:80px"><col style="width:80px"><col style="width:115px"><col style="width:60px"><col></colgroup>
   <thead><tr><th>總項目</th><th>項目</th><th colspan="2">細項</th><th>數量</th><th>單價</th><th style="text-align:right">總價（元）</th><th>比例</th><th>說明</th></tr></thead>
@@ -1017,9 +845,6 @@ function calcAll(){
   <tr class="g3"><td colspan="2">6.鄰房鑑定費</td><td class="num">${neighborUnits} 戶</td><td class="num">${fmt(A46/(neighborUnits||1))}</td><td class="num">${fmt(A46)}</td><td class="pct">${pct(A46,T)}</td><td class="note">依戶數查費率表</td></tr>
   ${A47>0?`<tr class="g3"><td colspan="2">7.${stv('a47name')||'其他'}</td><td class="num">1 式</td><td class="num">${fmt(A47)}</td><td class="num">${fmt(A47)}</td><td class="pct">${pct(A47,T)}</td><td class="note">手動輸入</td></tr>`:''}
   <tr class="total"><td colspan="6">重建費用（A）合計</td><td class="num hi">${fmt(A)}</td><td class="pct">${pct(A,T)}</td><td></td></tr>
-=======
-  <div style="font-size:11px;color:#aaa;margin-top:8px">※ 營業稅依財政部109年台財稅字第10900611910號令。讓售不動產印花稅需於估價完成後輸入。</div>`;
->>>>>>> 53c59c52026da4d9c4425700440d874899e3daec
 
   <tr class="g1"><td rowspan="5">（公設費 B）</td><td>（一）公設 B1</td><td colspan="2">1.公設用地土地成本</td><td class="num">${fmt(nv('pubLandArea'))} ㎡</td><td class="num">${fmt(nv('pubLandPrice'))}</td><td class="num">${fmt(B11)}</td><td class="pct">${pct(B11,T)}</td><td class="note">報核日當期估價</td></tr>
   <tr class="g2"><td></td><td colspan="2">2.地上物拆遷補償</td><td class="num">—</td><td class="num">—</td><td class="num">${fmt(B12)}</td><td class="pct">${pct(B12,T)}</td><td class="note"></td></tr>
@@ -1071,36 +896,38 @@ function calcAll(){
 // ── 頁面切換 ──
 function goPage(n){
   currentPage=n;
-  document.querySelectorAll('.page').forEach((p,i)=>p.className='page'+(i===n?' active':''));
-  document.querySelectorAll('.nav-item').forEach((b,i)=>{
-    b.className='nav-item'+(i===n?' active':i<n?' done':'');
-  });
+  // 顯示對應 page
+  for(let i=0;i<=10;i++){
+    const p=document.getElementById('p'+i);
+    if(p) p.className='page'+(i===n?' active':'');
+  }
+  // 更新 nav 狀態
+  for(let i=0;i<=10;i++){
+    const b=document.getElementById('nav'+i);
+    if(!b) continue;
+    let cls='nav-item';
+    if(i===n) cls+=' active';
+    else if(i<n) cls+=' done';
+    b.className=cls;
+  }
   document.getElementById('mainArea').scrollTop=0;
+  if(n===10) calcAll();
 }
 
 // ── 案件管理 ──
 const SK='kcg_ur_v3';
 function getCases(){try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch{return {};}}
 function setCases(d){localStorage.setItem(SK,JSON.stringify(d));}
-<<<<<<< HEAD
 const FIDS=['siteArea','lotCount','landVal','ownerCount','unitBefore','bldgBefore','illegalCount','pubLandPct','demoArea','structure','floors','basementFloors','totalGFA','bsmtFA','abvFA','h1f','hstd','unitAfter','bldgAfter','postalRate','bankRate','totalRightValue','ownerBldgValue','implLandValue','implBldgValue','drillHoles','neighborUnits','a47name','a47fee','pubLandArea','pubLandPrice','pubDemoFee','pubOpenArea','pubOpenPrice','b2donate','b3other','appraisalFee','appraisalFirms','surveyFee','compensationFee','relocationFee','illegalBldgFee','otherDemoFee','c7fee','i1Fee','i2Fee','i3Fee','i4Fee','i5Fee','v_far','v_origVol','v_sellPrice','v_buildCost','v_mgmtCost'];
 function readFields(){const d={};FIDS.forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.type==='checkbox'?el.checked:el.value;});d._cci=currentCCI;return d;}
 function applyFields(d){FIDS.forEach(id=>{const el=document.getElementById(id);if(el&&d[id]!==undefined){if(el.type==='checkbox')el.checked=d[id];else el.value=d[id];}});if(d._cci){currentCCI=d._cci;}}
-=======
-const FIDS=['siteArea','lotCount','ownerCount','unitBefore','bldgBefore','demoArea','demoType','drillHoles','neighborUnits','totalGFA','basementFloors','bsmtFloorArea','h1f','hstd','abvFloorArea','unitAfter','bldgAfter','postalRate','bankRate','totalRightValue','ownerBldgValue','implLandValue','implBldgValue','appraisalFirms','a47name','a47fee','pubLandArea','pubLandPrice','pubDemoFee','pubOpenArea','pubOpenPrice','compensationFee','relocationFee','illegalBldgFee','gFee','hFee','i1Fee','i2Fee','i3Fee','en_a1','en_a2','en_a3','en_a4_1','en_a4_2','en_a4_3','en_a4_4','en_a4_5','en_a4_6','en_a47','en_b1','en_b2','en_b3','en_c1','en_c3','en_c3r','en_c3i','en_c4','en_c5','en_c6','en_d','en_e','en_f1','en_f2','en_f4','en_g','en_h','en_i','structure','floors'];
-function readFields(){const d={};FIDS.forEach(id=>{const el=document.getElementById(id);if(!el)return;d[id]=el.type==='checkbox'?el.checked:el.value;});d._cci=currentCCI;return d;}
-function applyFields(d){FIDS.forEach(id=>{const el=document.getElementById(id);if(!el||d[id]===undefined)return;if(el.type==='checkbox')el.checked=d[id];else el.value=d[id];});if(d._cci){currentCCI=d._cci;renderCCIResult();}}
->>>>>>> 53c59c52026da4d9c4425700440d874899e3daec
 function refreshCaseSelect(){const cases=getCases(),sel=document.getElementById('caseSelect'),cur=sel.value;sel.innerHTML='<option value="">— 選取已儲存案件 —</option>';Object.keys(cases).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});sel.value=cur;}
 function saveCase(){const name=document.getElementById('caseName').value.trim();if(!name){alert('請先輸入案件名稱');return;}const cases=getCases();cases[name]=readFields();setCases(cases);refreshCaseSelect();document.getElementById('caseSelect').value=name;alert('已儲存：'+name);}
 function loadCase(){const name=document.getElementById('caseSelect').value;if(!name)return;const cases=getCases(),d=cases[name];if(!d)return;applyFields(d);document.getElementById('caseName').value=name;calcAll();}
 function newCase(){document.getElementById('caseName').value='';document.getElementById('caseSelect').value='';}
 function deleteCase(){const name=document.getElementById('caseSelect').value;if(!name){alert('請先選取');return;}if(!confirm('確定刪除「'+name+'」？'))return;const cases=getCases();delete cases[name];setCases(cases);refreshCaseSelect();}
 
-// ── CSS: page display ──
-const style=document.createElement('style');
-style.textContent='.page{display:none}.page.active{display:block}';
-document.head.appendChild(style);
+// CSS handled in <style> tag
 
 buildCCIUI();
 setCCI(111.15,'114/11');
